@@ -10,6 +10,14 @@ import (
 	"github.com/joho/godotenv"
 )
 
+type PostgresConfig struct {
+	Host     string `env:"POSTGRES_HOST,required"`
+	Port     string `env:"POSTGRES_PORT,required"`
+	Name     string `env:"POSTGRES_NAME,required"`
+	User     string `env:"POSTGRES_USER,required"`
+	Password string `env:"POSTGRES_PASS,required"`
+}
+
 type AuthConfig struct {
 	JWTPrivateKeyPath    string        `env:"JWT_PRIVATE_KEY_PATH,required"`
 	JWTPublicKeyPath     string        `env:"JWT_PUBLIC_KEY_PATH,required"`
@@ -19,8 +27,9 @@ type AuthConfig struct {
 }
 
 type AppConfig struct {
-	Mode string `env:"APP_MODE" envDefault:"dev"`
-	Auth AuthConfig
+	Mode     string `env:"APP_MODE" envDefault:"dev"`
+	Postgres PostgresConfig
+	Auth     AuthConfig
 }
 
 func Load() (AppConfig, error) {
